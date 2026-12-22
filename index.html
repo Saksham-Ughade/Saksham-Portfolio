@@ -1,497 +1,205 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-    <title>Saksham Ughade - Star Hero</title>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" integrity="sha512-Fo3rlrZj/k7ujTnHg4CGR2D7kSs0v4LLanw2qksYuRlEzO+tcaEPQogQ0KaoGN26/zrn20ImR1DfuLWnOo7aBA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-    <style>
-    
-    * {
-        box-sizing: border-box;
-        margin: 0;
-        padding: 0;
-        scroll-behavior: smooth;
-    }
-
-    .top-nav {
-        background-color: rgba(255, 255, 255, 0.1);
-        color: white; /* Dark text */
-        padding: 15px 20px;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        position: fixed; /* Stay at the top */
-        top: 0;
-        left: 0;
-        width: 100%;
-        z-index: 100;
-        background: none;
-    }
-
-    .top-nav .logo {
-        font-size: 1.5rem;
-        font-weight: bold; /* Make "Saksham Portfolio" bold */
-    }
-
-    .top-nav .menu ul {
-        list-style: none;
-        padding: 0;
-        margin: 0;
-        display: flex;
-    }
-
-    .top-nav .menu ul li {
-        margin-left: 20px;
-    }
-
-    .top-nav .menu ul li a {
-        text-decoration: none;
-        color: white;
-        font-size: 1rem;
-    }
-
-    .top-nav .menu ul li a:hover {
-        color: #f0f0f0; 
-    }
-
-    body {
-        padding-top: 60px;
-        font-family: 'Poppins', sans-serif;
-        background:#0d47a1;;
-        color: black;
-        line-height: 1.6;
-    }
-
-    .hero {
-        position: relative;
-        height: 100vh;
-        background: radial-gradient(ellipse at center, #0d47a1 0%, #0b3c91 100%);
-        overflow: hidden;
-        color: white;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        text-align: center;
-        z-index: 0;
-    }
-
-    #stars-container {
-        position: absolute;
-        width: 100%;
-        height: 100%;
-        top: 0;
-        left: 0;
-        z-index: -1;
-    }
-
-    .star {
-        position: absolute;
-        background-color: white;
-        border-radius: 50%;
-        animation: twinkle infinite alternate ease-in-out, float linear infinite;
-        box-shadow: 0 0 6px rgba(255, 255, 255, 0.7);
-    }
-
-    @keyframes twinkle {
-        0% { opacity: 0.2; transform: scale(1); }
-        100% { opacity: 1; transform: scale(1.3); }
-    }
-
-    @keyframes float {
-        0% { transform: translate(0, 0); }
-        100% { transform: translateY(-20px); }
-    }
-
-    @keyframes slideUp {
-        0% {
-            opacity: 0;
-            transform: translateY(30px);
-        }
-        100% {
-            opacity: 1;
-            transform: translateY(0);
-        }
-    }
-
-    .hero h1,
-    .hero p,
-    .hero .social-links {
-        opacity: 0;
-        animation: slideUp 1s ease forwards;
-    }
-
-    .hero h1 {
-        font-size: 3rem;
-        animation-delay: 0.3s;
-    }
-
-    .hero p {
-        font-size: 1.2rem;
-        margin-top: 10px;
-        animation-delay: 0.6s;
-    }
-
-    .hero .social-links {
-        margin-top: 20px;
-        animation-delay: 0.9s;
-    }
-
-    .hero .social-links a {
-        color: white;
-        text-decoration: none;
-        margin: 0 10px;
-    }
-
-    /* Existing styles... */
-
-    .scroll-down {
-        position: absolute;
-        bottom: 70px; /* Adjust as needed */
-        left: 45%;
-        transform: translateX(-50%);
-        color: white; /* Or a color that contrasts well with your hero background */
-        font-size: 1rem; /* Adjust as needed */
-        opacity: 0;
-        animation: slideUp 1s ease forwards 1.5s, pulse 1.5s infinite alternate 2.5s; /* Added delay */
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        cursor: pointer; /* Change cursor on hover */
-    }
-
-    .scroll-down svg {
-        width: 24px; /* Adjust as needed */
-        height: 24px; /* Adjust as needed */
-        fill: white; /* Or a contrasting color */
-        margin-top: 5px; /* Adjust spacing */
-        animation: bounce 1s infinite alternate 3s; /* Added delay */
-    }
-
-    @keyframes bounce {
-        0% { transform: translateY(0); }
-        100% { transform: translateY(10px); }
-    }
-
-    @keyframes pulse {
-        0% { opacity: 0.7; }
-        100% { opacity: 1; }
-    }
-
-    .scroll-down:hover {
-        opacity: 1; /* Make it fully visible on hover */
-    }
-
-    /* Existing styles... */
-
-    .section {
-        padding: 80px 20px;
-        background: white;
-        color: black;
-        text-align: center;
-        display: block;
-    }
-
-    .section-title h2 {
-        font-size: 2.8rem;
-        color: #0d47a1;
-        font-weight: bold;
-        margin-bottom: 40px;
-        text-align: center;
-    }
-
-    .about-me .section-title h2 {
-        font-size: 2.8rem;
-        color: #0d47a1;
-        font-weight: bold;
-        margin-bottom: 40px;
-        text-align: center;
-    }
-
-            
-
-    #certificates .section-title h2,
-    #projects .section-title h2 {
-        font-size: 2.8rem;
-        color: #0d47a1;
-        font-weight: bold;
-        margin-bottom: 40px;
-        text-align: center;
-    }
-
-    .achievements-section .section-title h2 {
-        font-size: 2.8rem;
-        color: #0d47a1;
-        font-weight: bold;
-        margin-bottom: 40px;
-        text-align: center;
-    }
-
-    .contact-section .section-title h2 {
-        font-size: 2.8rem;
-        color: #0d47a1;
-        font-weight: bold;
-        margin-bottom: 40px;
-        text-align: center;
-    }
-
-    .skills-section .section-title h2 {
-        font-size: 2.8rem;
-        color: #0d47a1;
-        font-weight: bold;
-        margin-bottom: 40px;
-        text-align: center;
-    }
-
-    .about-me .container {
-        max-width: 800px;
-        margin: 0 auto;
-    }
-
-    .about-me p {
-        font-size: 1.1rem;
-        line-height: 1.7;
-        color: #555;
-    }
-
-    .skills-section {
-        padding: 80px 40px;
-        background-color: #f9f9f9;
-        text-align: center;
-    }
-
-    .skills-subtitle {
-        font-weight: 500;
-        color: #555;
-        margin-bottom: 40px;
-        font-size: 1.2rem;
-    }
-
-    .skills-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-        gap: 30px;
-        justify-content: center;
-    }
-
-    .skill-card {
-        background-color: #fff;
-        border-radius: 12px;
-        padding: 30px 20px;
-        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
-        transition: transform 0.3s ease,box-shadow 0.3s ease;
-    }
-
-    .skill-card:hover {
-        transform: translateY(-8px);
-        box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
-    }
-
-    .skill-card img {
-        width: 48px;
-        height: 48px;
-        margin-bottom: 15px;
-    }
-
-    .skill-card h4 {
-        color: #0d47a1;
-        font-size: 1.2rem;
-        font-weight: 700;
-        margin-bottom: 10px;
-    }
-
-    .skill-card p {
-        font-size: 1rem;
-        color: #444;
-        line-height: 1.5;
-    }
-
-    .card-section {
-        padding: 80px 40px;
-        background-color: #fff;
-        text-align: center;
-    }
-
-    .card-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-        gap: 30px;
-        justify-content: center;
-    }
-
-    .info-card {
-        background-color: #f9f9f9;
-        border-radius: 12px;
-        padding: 25px;
-        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
-        transition: transform 0.3s ease;
-        text-align: center;
-    }
-
-    .info-card:hover {
-        transform: translateY(-5px);
-    }
-
-    .info-card img {
-        width: 48px;
-        height: 48px;
-        margin-bottom: 15px;
-    }
-
-    .info-card h4 {
-        font-size: 1.2rem;
-        color: #333;
-        margin-bottom: 10px;
-    }
-
-    .info-card p {
-        font-size: 1rem;
-        color: #666;
-    }
-
-    .info-card p a {
-        color: #0d47a1;
-        text-decoration: none;
-    }
-
-    .achievements-section {
-        padding: 80px 40px;
-        background-color: #f9f9f9;
-        text-align: left;
-    }
-
-    .achievements-list {
-        list-style: none;
-        padding-left: 0;
-        max-width: 800px;
-        margin: 0 auto;
-    }
-
-    .achievements-list li {
-        font-size: 1.1rem;
-        color: #555;
-        line-height: 1.8;
-        margin-bottom: 15px;
-    }
-
-    .achievements-list li a {
-        color: #0d47a1;
-        text-decoration: none;
-    }
-
-    .contact-section {
-        padding: 80px 20px;
-        background-color: #fff;
-        text-align: center;
-    }
-
-    .contact-section p {
-        font-size: 1.1rem;
-        color: #555;
-        margin-bottom: 10px;
-    }
-
-    footer {
-        padding: 40px 20px;
-        text-align: center;
-        background: #0d47a1;
-        font-size: 14px;
-        color: #555;
-    }
-
-    .animate-up {
-        opacity: 0;
-        transform: translateY(50px);
-        transition: all 0.8s ease;
-    }
-
-    .animate-up.visible {
-        opacity: 1;
-        transform: translateY(0);
-    }
-
-.info-card:hover {
-    transform: translateY(-5px);
-    transition: 0.3s;
-    cursor: pointer;
-}
-.card-link {
-    display: block;
-    width: 100%;
-    height: 100%;
-    text-decoration: none;
-    color: inherit;
-}
-
-.info-card:hover,
-.skill-card:hover {
-    transform: translateY(-5px);
-    transition: 0.3s;
-    cursor: pointer;
-}
-.card-link:hover .info-card {
-    transform: translateY(-5px);
-}
-.card-link {
-  display: block;
-  text-decoration: none;
-  color: inherit;
-}
-
-.card-link h4,
-.info-card a h4 {
-  text-decoration: none !important;
-}
-
-.info-card a {
-  text-decoration: none !important;
-}
-
-a {
-  text-decoration: none;
-}
-
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Saksham Ughade - Star Hero</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" integrity="sha512-Fo3rlrZj/k7ujTnHg4CGR2D7kSs0v4LLanw2qksYuRlEzO+tcaEPQogQ0KaoGN26/zrn20ImR1DfuLWnOo7aBA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; scroll-behavior: smooth; }
+body { padding-top: 60px; font-family: 'Poppins', sans-serif; background: #0d47a1; color: black; line-height: 1.6; }
+a { text-decoration: none; }
+
+.top-nav { color: white; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; position: fixed; top: 0; left: 0; width: 100%; z-index: 100; background: #0d47a1; }
+.top-nav .logo { font-size: 1.5rem; font-weight: bold; }
+.top-nav .menu ul { list-style: none; display: flex; }
+.top-nav .menu ul li { margin-left: 20px; }
+.top-nav .menu ul li a { color: white; font-size: 1rem; }
+.top-nav .menu ul li a:hover { color: #f0f0f0; }
+
+.hero { position: relative; height: 100vh; background: radial-gradient(ellipse at center, #0d47a1 0%, #0b3c91 100%); overflow: hidden; color: white; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; z-index: 0; }
+#stars-container { position: absolute; width: 100%; height: 100%; top: 0; left: 0; z-index: -1; }
+.star { position: absolute; background-color: white; border-radius: 50%; animation: twinkle infinite alternate ease-in-out, float linear infinite; box-shadow: 0 0 6px rgba(255,255,255,0.7); }
+@keyframes twinkle { 0% { opacity: 0.2; transform: scale(1); } 100% { opacity: 1; transform: scale(1.3); } }
+@keyframes float { 0% { transform: translate(0,0); } 100% { transform: translateY(-20px); } }
+@keyframes slideUp { 0% { opacity: 0; transform: translateY(30px); } 100% { opacity: 1; transform: translateY(0); } }
+.hero h1, .hero p, .hero .social-links { opacity: 0; animation: slideUp 1s ease forwards; }
+.hero h1 { font-size: 3rem; animation-delay: 0.3s; }
+.hero p { font-size: 1.2rem; margin-top: 10px; animation-delay: 0.6s; }
+.hero .social-links { margin-top: 20px; animation-delay: 0.9s; }
+.hero .social-links a { color: white; margin: 0 10px; }
+.scroll-down { position: absolute; bottom: 70px; left: 45%; transform: translateX(-50%); color: white; font-size: 1rem; opacity: 0; animation: slideUp 1s ease forwards 1.5s, pulse 1.5s infinite alternate 2.5s; display: flex; flex-direction: column; align-items: center; cursor: pointer; }
+.scroll-down svg { width: 24px; height: 24px; fill: white; margin-top: 5px; animation: bounce 1s infinite alternate 3s; }
+@keyframes bounce { 0% { transform: translateY(0); } 100% { transform: translateY(10px); } }
+@keyframes pulse { 0% { opacity: 0.7; } 100% { opacity: 1; } }
+
+.section { padding: 80px 20px; background: white; color: black; text-align: center; }
+.about-me .container { max-width: 800px; margin: 0 auto; }
+.about-me p { font-size: 1.1rem; line-height: 1.7; color: #555; }
+
+.skills-section { padding: 80px 40px; background-color: #f9f9f9; text-align: center; }
+.skills-subtitle { font-weight: 500; color: #555; margin-bottom: 40px; font-size: 1.2rem; }
+.skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; justify-content: center; }
+.skill-card { background-color: #fff; border-radius: 12px; padding: 30px 20px; box-shadow: 0 8px 20px rgba(0,0,0,0.1); }
+.skill-card img { width: 48px; height: 48px; margin-bottom: 15px; }
+.skill-card h4 { color: #0d47a1; font-size: 1.2rem; font-weight: 700; margin-bottom: 10px; }
+.skill-card p { font-size: 1rem; color: #444; line-height: 1.5; }
+
+.card-section { padding: 80px 40px; background-color: #fff; text-align: center; }
+.card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; justify-content: center; }
+.info-card { background-color: #f9f9f9; border-radius: 12px; padding: 25px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); text-align: center; }
+.info-card img { width: 48px; height: 48px; margin-bottom: 15px; }
+.info-card h4 { font-size: 1.2rem; color: #333; margin-bottom: 10px; }
+.info-card p { font-size: 1rem; color: #666; }
+.info-card p a { color: #0d47a1; }
+.card-link { display: block; width: 100%; height: 100%; color: inherit; }
+.info-card:hover, .skill-card:hover { transform: translateY(-5px); transition: 0.3s; cursor: pointer; }
+
+.achievements-section { padding: 80px 40px; background-color: #f9f9f9; text-align: left; }
+.achievements-list { list-style: none; max-width: 800px; margin: 0 auto; }
+.achievements-list li { font-size: 1.1rem; color: #555; line-height: 1.8; margin-bottom: 15px; }
+
+.contact-section { padding: 80px 20px; background-color: #fff; text-align: center; }
+.contact-section p { font-size: 1.1rem; color: #555; margin-bottom: 10px; }
+footer { padding: 40px 20px; text-align: center; background: #0d47a1; font-size: 14px; color: white; }
+
+.experience-section { padding: 80px 40px; background-color: #f9f9f9; text-align: center; }
+.experience-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; max-width: 1100px; margin: 0 auto; text-align: left; }
+.experience-card { background: #fff; border-radius: 12px; padding: 25px; box-shadow: 0 5px 15px rgba(0,0,0,.05); }
+.experience-card h3 { color: #0d47a1; margin-bottom: 6px; }
+.experience-card .experience-meta { color: #666; margin-bottom: 14px; }
+.experience-card ul { padding-left: 20px; color: #555; }
+.experience-card li { margin-bottom: 9px; }
+.trail-camera-video { display: block; width: 100%; max-height: 420px; margin: 18px 0; border-radius: 10px; background: #000; }
+@media (max-width: 600px) { .experience-section { padding: 60px 20px; } .experience-card { padding: 20px; } }
+
+/* Hero starry background on every section */
+body { background: radial-gradient(ellipse at center, #0d47a1 0%, #0b3c91 100%) fixed #0b3c91; }
+#stars-container { position: fixed; inset: 0; overflow: hidden; pointer-events: none; }
+.hero, .section, .experience-section, .skills-section, .card-section, .achievements-section, .contact-section, footer { background: transparent; }
+.section-title, .about-me p, .skills-subtitle, .achievements-list li, .contact-section p, .contact-section a { color: #fff; }
+
+/* LinkedIn pop-up on the name */
+.hero h1 { position: relative; z-index: 2; }
+.name-link { position: relative; display: inline-block; color: inherit; padding: 0 30px; }
+.profile-pop { position: absolute; left: 50%; bottom: 100%; width: 280px; padding: 20px; display: flex; flex-direction: column; align-items: center; gap: 8px; background: #fff; color: #555; border-radius: 12px; box-shadow: 0 12px 30px rgba(0,0,0,.35); font-size: .9rem; font-weight: 400; line-height: 1.5; opacity: 0; visibility: hidden; transform: translateX(-50%) scale(.3); transform-origin: bottom center; transition: all .35s cubic-bezier(.2,.9,.3,1.3); }
+.name-link:hover .profile-pop, .name-link:focus-visible .profile-pop { opacity: 1; visibility: visible; transform: translateX(-50%) scale(1); }
+.pop-avatar { width: 60px; height: 60px; border-radius: 50%; display: grid; place-items: center; background: #0d47a1; color: #fff; font-size: 1.3rem; font-weight: 600; }
+.pop-name { color: #0d47a1; font-size: 1.15rem; font-weight: 600; }
+.pop-button { background: #0d47a1; color: #fff; border-radius: 20px; padding: 6px 16px; margin-top: 4px; }
+
+/* Boxes for About Me, Achievements and Contact */
+.about-me .container p, .achievements-list li, .contact-section .box { max-width: 800px; margin: 0 auto; background: #f9f9f9; border-radius: 12px; padding: 25px; box-shadow: 0 5px 15px rgba(0,0,0,.2); text-align: center; transition: translate .3s; }
+.about-me .container p, .achievements-list li, .contact-section .box p { color: #555; }
+.about-me .container p:hover, .achievements-list li:hover, .contact-section .box:hover { translate: 0 -5px; }
+.contact-section .box a { color: #0d47a1; }
+.achievements-section .section-title { text-align: center; }
+
+/* Zoom and pop-up for email and projects */
+.pop { position: relative; display: inline-block; color: inherit; transition: scale .3s; }
+.pop:hover, .pop:focus-visible { scale: 1.12; }
+#projects .info-card { position: relative; transition: scale .3s, transform .3s; }
+#projects .info-card:hover, #projects .info-card:focus-within { scale: 1.03 !important; z-index: 2; }
+.pop::after, #projects .card-link::after { position: absolute; left: 50%; bottom: calc(100% + 8px); translate: -50% 8px; scale: .6; opacity: 0; pointer-events: none; white-space: nowrap; background: #fff; color: #0d47a1; font: 600 14px 'Poppins', sans-serif; padding: 6px 14px; border-radius: 20px; box-shadow: 0 6px 16px rgba(0,0,0,.3); transition: .25s; }
+.pop::after { content: attr(data-tip); }
+#projects .card-link::after { content: "View project post ↗"; bottom: 12px; background: #0d47a1; color: #fff; }
+.pop:hover::after, .pop:focus-visible::after, #projects .info-card:hover .card-link::after, #projects .card-link:focus-visible::after { opacity: 1; scale: 1; translate: -50% 0; }
+#projects .info-card { padding-bottom: 65px; }
 </style>
 </head>
 <body>
 
-    <div class="top-nav">
-        <div class="logo">Saksham Portfolio</div>
-        <nav class="menu">
-            <ul>
-                <li><a href="#about">About Me</a></li>
-                <li><a href="#skills">Skills</a></li>
-                <li><a href="#projects">Projects</a></li>
-                <li><a href="#certificates">Certificates</a></li>
-                <li><a href="#achievements">Achievements</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-        </nav>
-    </div>
+<div class="stars" id="stars-container"></div>
 
-    <section class="hero">
-        <div class="stars" id="stars-container"></div>
-        <h1>Saksham Ughade</h1>
-        <p>Embedded Engineer | Pune, India</p>
-        <p>📞 7448268788 | 📧 <a href="mailto:saksham.ughade@mitwpu.edu.in" style="color:white;">saksham.ughade@mitwpu.edu.in</a></p>
-        <div class="social-links">
-            <a href="https://www.linkedin.com/in/saksham-ughade/" target="_blank">LinkedIn</a> |
-            <a href="https://github.com/saksham-Ughade" target="_blank">GitHub</a>
-        </div>
-        <div class="scroll-down" onclick="document.getElementById('about').scrollIntoView({behavior: 'smooth'});">
-            Scroll to Explore
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 5v13M5 12l7 7 7-7"/>
-            </svg>
-        </div>
-    </section>
+<div class="top-nav">
+    <div class="logo">Saksham Portfolio</div>
+    <nav class="menu">
+        <ul>
+            <li><a href="#about">About Me</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#certificates">Certificates</a></li>
+            <li><a href="#achievements">Achievements</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+</div>
+
+<section class="hero">
+    <h1><a class="name-link" href="https://www.linkedin.com/in/saksham-ughade/" target="_blank" rel="noopener">Saksham Ughade<span class="profile-pop">
+        <img class="pop-avatar" src="dp.png" alt="Photo of Saksham Ughade">
+        <span class="pop-name">Saksham Ughade</span>
+        <span>Embedded Software Engineer | Pune, India</span>
+        <span class="pop-button">View LinkedIn profile</span>
+    </span></a></h1>
+    <p>Embedded Software |Embedded Linux | Pune, India</p>
+    <p>📞 7448268788 | 📧 <a class="pop" data-tip="Send me an email ✉" href="mailto:saksham.ughade@mitwpu.edu.in" style="color:white;">saksham.ughade@mitwpu.edu.in</a></p>
+    <div class="social-links">
+        <a href="https://www.linkedin.com/in/saksham-ughade/" target="_blank">LinkedIn</a> |
+        <a href="https://github.com/saksham-Ughade" target="_blank">GitHub</a>
+    </div>
+    <div class="scroll-down" onclick="document.getElementById('about').scrollIntoView({behavior: 'smooth'});">
+        Scroll to Explore
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v13M5 12l7 7 7-7"/></svg>
+    </div>
+</section>
 
 <section id="about" class="section about-me">
     <div class="container">
         <h2 class="section-title">About Me</h2>
-        <p>I'm Saksham Ughade, a motivated Electronics Engineering student with a strong academic record, leadership experience, and technical expertise in embedded systems and programming. Skilled in Arduino, C8051F340, Embedded C, and OOP, with certifications from IIT Bombay and edX. Strong communication skills (IELTS 6.5) and a history of extracurricular excellence, including sports and leadership roles. Passionate about innovation and eager to apply knowledge in practical applications.</p>
+        <p>B.Tech Electronics & Communication Engineering student at MIT-WPU (2023–2026), focused on embedded software and hardware-software integration. Experienced in STM32F1 power-management firmware, camera bring-up on TI Sitara AM62A Embedded Linux, and interfaces including SPI, I2C, UART, CAN and LIN. I use oscilloscopes and logic analyzers for hardware-level debugging and am interested in embedded software and firmware development.</p>
+    </div>
+</section>
+
+<section id="experience" class="experience-section">
+    <h2 class="section-title">Experience</h2>
+    <div class="experience-grid">
+        <div class="experience-card">
+            <h3>Embedded Software Intern</h3>
+            <p class="experience-meta"><strong>Bitmapper Integration (Phoenix Group)</strong> | Pune, India<br>Jun 2026 – Present | Worked on live projects</p>
+
+            <h4>1. Power Architecture with STM32 on Trail Camera <span style="font-size:0.85em; color:#0d47a1;">(Main Internship Project)</span></h4>
+            <ul>
+                <li>Redesigned the power architecture around a DC-DC regulator and STM32F1, enabling complete power-off and wake-up on a PIR trigger or incoming call. Improved battery life by approximately <strong>3×</strong> — from around one month to up to three months in low-motion scenes.</li>
+                <li>Wrote and debugged <strong>Embedded C</strong> firmware using GPIO interrupts for STM32F1 power sequencing, shutdown and wake-up. This firmware is being integrated into the product.</li>
+                <li>Built a camera and PIR test setup to measure detection at different distances, and contributed to the IMX334 hardware rebuild.</li>
+            </ul>
+            <video class="trail-camera-video" autoplay muted loop playsinline preload="auto">
+                <source src="trail-camera-demo.mp4" type="video/mp4">
+                Your browser does not support HTML video.
+            </video>
+            <p class="image-hint" style="text-align:center; margin-top:-8px;">Trail Camera — project demonstration</p>
+
+            <h4>2. Lens Control (R&amp;D Stage)</h4>
+            <ul>
+                <li>Developed <strong>Zephyr RTOS</strong> firmware on a Raspberry Pi Pico to control lens zoom in and out through commands sent via picocom, for a camera whose video stream is received on the FPGA side.</li>
+                <li>Studied the lens mechanism using a Chinese datasheet, wired the driver and ABZ encoder, and captured the encoder’s A/B/Z behaviour using a Saleae logic analyzer.</li>
+            </ul>
+
+            <h4>3. Portable Camera</h4>
+            <ul>
+                <li>Brought up an IMX334 sensor over CSI-2 on a TI AM62A and traced a GStreamer pipeline failure to missing ISP DCC data.</li>
+                <li>Added text and clock overlays to the LCD in the prebuilt camera pipeline; the camera was used in an on-site client demonstration.</li>
+            </ul>
+
+            <h4>4. Bullet Camera</h4>
+            <ul>
+                <li>Tuned the image pipeline on an STM32 with an AR0521 sensor; the YAML configuration generated by the STM32 ISP tuning application produced crisp, high-quality images.</li>
+            </ul>
+            <p style="margin-top:14px;"><strong>Technologies:</strong> STM32F1 · Embedded C · GPIO interrupts · Zephyr RTOS · Raspberry Pi Pico · ABZ encoder · Saleae Logic Analyzer · TI AM62A · IMX334 · CSI-2 · Embedded Linux · GStreamer · AR0521</p>
+        </div>
+
+        <div class="experience-card">
+            <h3>Trainee – Automotive Electronics and Systems</h3>
+            <p class="experience-meta">International Automobile Center of Excellence (iACE) · Gandhinagar, India<br>Jun 2025 – Jul 2025</p>
+            <ul>
+                <li>Completed the National Immersion Program in Automotive Engineering.</li>
+                <li>Covered CAN and LIN communication, ADAS, automotive sensors and microcontrollers.</li>
+                <li>Gained exposure to industrial robotics and Industry 4.0 concepts.</li>
+            </ul>
+        </div>
     </div>
 </section>
 
@@ -519,29 +227,26 @@ a {
             <h4>HW-SW Integration</h4>
             <p>Seamless integration between hardware components and software applications</p>
         </div>
- 
+    </div>
 </section>
 
 <section id="projects" class="card-section">
     <h2 class="section-title">Projects</h2>
     <div class="card-grid">
-        
         <div class="info-card">
-            <a href="https://www.linkedin.com/posts/saksham-ughade_arduino-automation-parkingsystem-activity-7150876997177462784-qcxd?utm_source=social_share_send&utm_medium=member_desktop_web&rcm=ACoAAEW4AyYB3z_9VeM3vMdk1erSUpphbB1SAzA">
+            <a href="https://lnkd.in/p/d2GBpVmz" target="_blank" rel="noopener" class="card-link">
                 <img src="arduino.png" alt="Automated Car Parking System Icon" />
                 <h4>Automated Car Parking System</h4>
                 <p>Arduino-based project with IR sensors and LCD to detect and display real-time car parking availability.</p>
-              </a>
-        </div>
-
-        <div class="info-card">
-            <a href="https://github.com/Saksham-Ughade/Arduino-Based-Writing-Machine" target="_blank" class="card-link">
-                <img src="arduino.png" alt="Arduino Writing Machine" />
-                <h4>Arduino-Based Writing Machine</h4>
-                <p>Arduino-based CNC-style writing machine that converts digital input into handwritten text using precise motor control.</p>
             </a>
         </div>
-
+        <div class="info-card">
+            <a href="https://lnkd.in/p/dg4WgesP" target="_blank" rel="noopener" class="card-link">
+                <img src="rp.jpeg" alt="Project icon" />
+                <h4> ZeroWait, an autonomous smart checkout ecosystem</h4>
+                <p>A revolutionary approach to retail checkout, leveraging IoT and  edge AI for a seamless shopping experience.</p>
+            </a>
+        </div>
     </div>
 </section>
 
@@ -551,7 +256,7 @@ a {
         <div class="info-card">
             <img src="arduino.png" alt="Certificate Icon" />
             <h4>Completion of Arduino Training - IIT Bombay | Spoken Tutorial</h4>
-            <p><a href="https://www.linkedin.com/in/saksham-ughade/details/certifications/1739000686855/single-media-viewer/?profileId=ACoAAEW4AyYB3z_9VeM3vMdk1erSUpphbB1SAzA"target="_blank">Sep 2024</a></p>
+            <p><a href="https://www.linkedin.com/in/saksham-ughade/details/certifications/1739000686855/single-media-viewer/?profileId=ACoAAEW4AyYB3z_9VeM3vMdk1erSUpphbB1SAzA" target="_blank">Sep 2024</a></p>
         </div>
         <div class="info-card">
             <img src="https://img.icons8.com/emoji/48/thought-balloon.png" alt="Certificate Icon" />
@@ -605,59 +310,128 @@ a {
 
 <section id="contact" class="contact-section">
     <h2 class="section-title">Contact</h2>
+    <div class="box">
     <p>Reach out to me for collaborations, tech workshops, and innovative educational projects.</p>
     <p>📞 7448268788</p>
-    <p>📧 <a href="mailto:saksham.ughade@mitwpu.edu.in">saksham.ughade@mitwpu.edu.in</a></p>
+    <p>📧 <a class="pop" data-tip="Send me an email ✉" href="mailto:saksham.ughade@mitwpu.edu.in">saksham.ughade@mitwpu.edu.in</a></p>
+    </div>
 </section>
 
 <footer>
-    <p>&copy; 2025 Saksham Ughade. All rights reserved.</p>
+    <p>&copy; 2027 Saksham Ughade. All rights reserved.</p>
 </footer>
 
 <script>
-    document.addEventListener('DOMContentLoaded', () => {
-        const starsContainer = document.getElementById('stars-container');
-        const numberOfStars = 500;
-
-        for (let i = 0; i < numberOfStars; i++) {
-            const star = document.createElement('div');
-            star.classList.add('star');
-
-            const size = Math.random() * 2 + 1;
-            star.style.width = `${size}px`;
-            star.style.height = `${size}px`;
-            star.style.left = `${Math.random() * 100}vw`;
-            star.style.top = `${Math.random() * 100}vh`;
-            star.style.animationDuration = `${Math.random() *   2 + 1}s`;
-
-starsContainer.appendChild(star);
-}
+document.addEventListener('DOMContentLoaded', () => {
+    const starsContainer = document.getElementById('stars-container');
+    for (let i = 0; i < 500; i++) {
+        const star = document.createElement('div');
+        star.classList.add('star');
+        const size = Math.random() * 2 + 1;
+        star.style.width = `${size}px`;
+        star.style.height = `${size}px`;
+        star.style.left = `${Math.random() * 100}vw`;
+        star.style.top = `${Math.random() * 100}vh`;
+        star.style.animationDuration = `${Math.random() * 2 + 1}s`;
+        starsContainer.appendChild(star);
+    }
 });
 </script>
-
 <script>
-    document.addEventListener('scroll', () => {
-        const topNav = document.querySelector('.top-nav');
-        const heroSection = document.querySelector('.hero');
-        const aboutSection = document.querySelector('#about'); // Or any other white background section
+/* Exploded view add-on. Changes no content, fonts or backgrounds. */
+(() => {
+  const css = `
+    .card-grid, .skills-grid, .experience-grid { perspective: 1100px; }
+    .xv-card { transform-style: preserve-3d; transition: rotate .25s ease-out, transform .3s, box-shadow .3s; }
+    .xv-card > a { transform-style: preserve-3d; }
+    .xv-part { transition: translate .45s cubic-bezier(.2,.9,.3,1.3), filter .45s; }
+    .xv-open .xv-part {
+      translate: 0 calc(var(--n) * 7px) calc(30px + var(--i) * 14px);
+      filter: drop-shadow(0 8px 6px rgba(0,0,0,.18));
+    }
+    .xv-open.experience-card .xv-part { translate: 0 calc(var(--n) * 2px) 22px; filter: none; }
+    /* Experience cards are very tall, so they stay flat with no outlines */
+    .experience-card.xv-open .xv-part {
+      translate: none; filter: none; outline: none;
+    }
+    section[id] { scroll-margin-top: 75px; }
+    .top-nav { position: fixed; top: 0; background: #0d47a1 !important; }
+    .top-nav, .top-nav a { color: #fff !important; }
+    footer, footer p { color: #fff !important; }
+  `;
+  document.head.insertAdjacentHTML('beforeend', `<style>${css}</style>`);
 
-        if (heroSection && aboutSection && window.scrollY >= aboutSection.offsetTop - 50) {
-            // Scrolled past the hero section (approaching the white background)
-            topNav.style.color = 'black';
-            const links = topNav.querySelectorAll('a');
-            links.forEach(link => {
-                link.style.color = 'black';
-            });
-        } else {
-            // In the hero section (or above)
-            topNav.style.color = 'white';
-            const links = topNav.querySelectorAll('a');
-            links.forEach(link => {
-                link.style.color = 'white';
-            });
-        }
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const mouse = matchMedia('(hover: hover)').matches;
+  const cards = [...document.querySelectorAll('.info-card:not(#projects .info-card), .skill-card, .experience-card')];
+
+  // Split each card into layers that can separate
+  cards.forEach(card => {
+    card.classList.add('xv-card');
+    const parts = card.querySelectorAll('img, h3, h4, p, ul, video');
+    parts.forEach((el, i) => {
+      el.classList.add('xv-part');
+      el.style.setProperty('--i', i);
+      el.style.setProperty('--n', i - (parts.length - 1) / 2);
     });
-</script>
 
+    const open = () => card.classList.add('xv-open');
+    const close = () => {
+      card.classList.remove('xv-open');
+      card.style.rotate = '';
+    };
+    card.addEventListener('focusin', open);
+    card.addEventListener('focusout', close);
+    if (!mouse || still || card.classList.contains('experience-card')) return;
+
+    card.addEventListener('pointerenter', open);
+    card.addEventListener('pointerleave', close);
+    card.addEventListener('pointermove', e => {
+      const r = card.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - .5;
+      const y = (e.clientY - r.top) / r.height - .5;
+      card.style.rotate = `${-y} ${x} 0 ${Math.hypot(x, y) * 18}deg`;
+    });
+  });
+
+  if (still) return;
+
+  // Scroll: cards fly apart from the grid centre into place; hero layers separate
+  const grids = [...document.querySelectorAll('.card-grid, .skills-grid, .experience-grid')].filter(g => !g.closest('#projects'));
+  const hero = document.querySelector('.hero');
+  const layers = hero.querySelectorAll('h1, p, .social-links');
+  let waiting = false;
+
+  function update() {
+    waiting = false;
+    const h = innerHeight;
+
+    const out = Math.min(scrollY / (h * .8), 1);
+    layers.forEach((el, i) => {
+      el.style.translate = `0 ${(i - 1.5) * out * 55}px`;
+      el.style.scale = 1 + out * (.25 - i * .07);
+    });
+  
+    grids.forEach(grid => {
+      const box = grid.getBoundingClientRect();
+      const p = Math.max(0, Math.min((h - box.top) / (h * .55), 1));
+      const gap = 1 - p;
+      [...grid.children].forEach(card => {
+        const dx = box.width / 2 - (card.offsetLeft - grid.firstElementChild.offsetLeft + card.offsetWidth / 2);
+        const row = card.offsetTop - grid.firstElementChild.offsetTop;
+        card.style.translate = `${dx * gap * .6}px ${-Math.min(row, 300) * gap * .5}px`;
+        card.style.scale = 1 - gap * .2;
+      });
+    });
+  }
+
+  const queue = () => {
+    if (!waiting) { waiting = true; requestAnimationFrame(update); }
+  };
+  addEventListener('scroll', queue, { passive: true });
+  addEventListener('resize', queue);
+  update();
+})();
+</script>
 </body>
 </html>
